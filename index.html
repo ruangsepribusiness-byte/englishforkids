@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Champs Academy - Transform Your Child's English Skills</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --success: #10b981;
+            --dark: #0f172a;
+            --gray-900: #111827;
+            --gray-800: #1f2937;
+            --gray-700: #374151;
+            --gray-100: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-900);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Animated Background */
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            opacity: 0.03;
+        }
+
+        .bg-animated::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 20px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 140px 0 120px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            z-index: -1;
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+            animation: fadeInDown 0.6s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--gray-900);
+            letter-spacing: -2px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            color: var(--gray-700);
+            margin-bottom: 48px;
+            font-weight: 400;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease;
+        }
+
+        .price-card {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            max-width: 600px;
+            margin: 48px auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .countdown-timer {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 24px;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 4px 30px rgba(239, 68, 68, 0.6);
+                transform: scale(1.02);
+            }
+        }
+
+        .price-display {
+            margin: 32px 0;
+        }
+
+        .price-old {
+            font-size: 24px;
+            color: var(--gray-700);
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .price-new {
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 12px 0;
+            letter-spacing: -2px;
+        }
+
+        .price-save {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px 48px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 32px 0;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .trust-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-700);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Problem Section */
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+            color: var(--gray-900);
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--gray-700);
+            font-weight: 400;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 32px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--gray-900);
+        }
+
+        .card p {
+            color: var(--gray-700);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border-radius: 0 0 0 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--gray-900);
+        }
+
+        .feature-card p {
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 60px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            letter-spacing: -2px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Curriculum Section */
+        .curriculum-grid {
+            display: grid;
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .curriculum-item {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 32px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .curriculum-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary);
+        }
+
+        .check-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .curriculum-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--gray-900);
+        }
+
+        .curriculum-content p {
+            color: var(--gray-700);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 120px;
+            color: rgba(99, 102, 241, 0.05);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text {
+            color: var(--gray-700);
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .author-role {
+            font-size: 14px;
+            color: var(--gray-700);
+        }
+
+        /* Guarantee Section */
+        .guarantee-section {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.03) 0%, rgba(139, 92, 246, 0.03) 100%);
+        }
+
+        .guarantee-card {
+            background: white;
+            border-radius: 24px;
+            padding: 60px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            border: 2px solid var(--success);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .guarantee-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 32px;
+            font-size: 48px;
+        }
+
+        .guarantee-card h3 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--gray-900);
+        }
+
+        .guarantee-card p {
+            font-size: 18px;
+            color: var(--gray-700);
+            line-height: 1.8;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary);
+        }
+
+        .faq-question {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-question::before {
+            content: 'Q';
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .faq-answer {
+            color: var(--gray-700);
+            line-height: 1.8;
+            padding-left: 44px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, var(--gray-900) 0%, var(--gray-800) 100%);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .final-cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta h2 {
+            font-size: 52px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+        }
+
+        .final-cta .subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 48px;
+        }
+
+        .bonus-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bonus-list {
+            display: grid;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .bonus-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: white;
+            font-size: 17px;
+        }
+
+        .bonus-item::before {
+            content: '🎁';
+            font-size: 24px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.7;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+                letter-spacing: -1px;
+            }
+
+            .hero .subtitle {
+                font-size: 17px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .price-card {
+                padding: 32px 24px;
+            }
+
+            .price-new {
+                font-size: 42px;
+            }
+
+            .cta-button {
+                padding: 18px 36px;
+                font-size: 16px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+
+            .final-cta h2 {
+                font-size: 36px;
+            }
+
+            .guarantee-card {
+                padding: 40px 24px;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animated"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">English Champs</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">
+                    <span>⚡</span>
+                    <span>PROMO EARLY BIRD TERBATAS</span>
+                </div>
+
+                <h1>
+                    Ubah Anak Anda Jadi<br>
+                    <span class="gradient-text">English Champion</span><br>
+                    dalam 3 Bulan
+                </h1>
+
+                <p class="subtitle">
+                    Program online intensif untuk anak SD kelas 4-6 dengan metode Learn-Practice-Play.<br>
+                    Gabungkan video interaktif + live class bersama teacher berpengalaman.
+                </p>
+
+                <div class="price-card">
+                    <div class="countdown-timer">
+                        ⏰ Promo berakhir dalam 48 jam
+                    </div>
+
+                    <div class="price-display">
+                        <div class="price-old">Rp 200.000</div>
+                        <div class="price-new">Rp 160.000</div>
+                        <div class="price-save">
+                            <span>💰</span>
+                            <span>Hemat Rp 40.000</span>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20daftar%20English%20Champs%20Academy" class="cta-button">
+                        <span>💬</span>
+                        <span>Daftar via WhatsApp</span>
+                    </a>
+
+                    <div class="trust-indicators">
+                        <div class="trust-item">
+                            <span>✓</span>
+                            <span>7-Days Money Back</span>
+                        </div>
+                        <div class="trust-item">
+                            <span>✓</span>
+                            <span>Sertifikat Resmi</span>
+                        </div>
+                        <div class="trust-item">
+                            <span>✓</span>
+                            <span>Akses Lifetime</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Masalah yang Sering Dialami</h2>
+                <p class="section-subtitle">Apakah anak Anda mengalami kendala ini dalam belajar bahasa Inggris?</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">😫</div>
+                    <h3>Grammar Terasa Sulit</h3>
+                    <p>Anak merasa grammar terlalu rumit dan membosankan untuk dipelajari</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📉</div>
+                    <h3>Nilai Tidak Memuaskan</h3>
+                    <p>Nilai bahasa Inggris di sekolah masih di bawah ekspektasi</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🤐</div>
+                    <h3>Kurang Percaya Diri</h3>
+                    <p>Takut salah dan malu saat harus berbicara menggunakan bahasa Inggris</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>Vocabulary Terbatas</h3>
+                    <p>Kesulitan mengingat dan menggunakan kosakata baru dalam percakapan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.02) 0%, rgba(139, 92, 246, 0.02) 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Mengapa Berbeda?</h2>
+                <p class="section-subtitle">Metode pembelajaran yang terbukti efektif dan menyenangkan untuk anak</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Gamifikasi Learning</h3>
+                    <p>Belajar grammar dan vocab melalui games interaktif, quiz seru, dan challenge yang membuat anak ketagihan belajar!</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h3>Live Class 2x/Minggu</h3>
+                    <p>Praktek langsung dengan teacher bersertifikat dan teman sekelas via Zoom untuk hasil maksimal</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Video On-Demand</h3>
+                    <p>Akses 50+ video pembelajaran kapan saja, bisa diulang sampai benar-benar paham</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📖</div>
+                    <h3>Kurikulum Terstruktur</h3>
+                    <p>Materi disesuaikan dengan kurikulum SD, dari basic hingga advanced dalam 3 bulan</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Support 24/7</h3>
+                    <p>Grup WhatsApp eksklusif untuk tanya jawab dengan teacher kapan saja</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Progress Tracking</h3>
+                    <p>Laporan perkembangan anak setiap 2 minggu untuk monitoring orang tua</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Murid Lulus</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30%</div>
+                    <div class="stat-label">Rata-rata Kenaikan Nilai</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Tingkat Kepuasan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Tahun Pengalaman</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Yang Akan Anak Anda Dapatkan</h2>
+                <p class="section-subtitle">Paket lengkap untuk transformasi kemampuan bahasa Inggris anak</p>
+            </div>
+
+            <div class="curriculum-grid">
+                <div class="curriculum-item">
+                    <div class="check-icon">✓</div>
+                    <div class="curriculum-content">
+                        <h4>50+ Video Pembelajaran Interaktif</h4>
+                        <p>Materi grammar dan vocab dengan animasi menarik yang mudah dipahami</p>
+                    </div>
+                </div>
+
+                <div class="curriculum-item">
+                    <div class="check-icon">✓</div>
+                    <div class="curriculum-content">
+                        <h4>24 Sesi Live Class (2x/Minggu)</h4>
+                        <p>Praktek langsung via Zoom, durasi 60 menit per sesi dengan teacher bersertifikat</p>
+                    </div>
+                </div>
+
+                <div class="curriculum-item">
+                    <div class="check-icon">✓</div>
+                    <div class="curriculum-content">
+                        <h4>300+ Latihan Soal Digital</h4>
+                        <p>Workbook dan exercise untuk mengasah kemampuan secara intensif</p>
+                    </div>
+                </div>
+
+                <div class="curriculum-item">
+                    <div class="check-icon">✓</div>
+                    <div class="curriculum-content">
+                        <h4>Games & Quiz Mingguan</h4>
+                        <p>Kompetisi seru dengan reward untuk memotivasi anak terus belajar</p>
+                    </div>
+                </div>
+
+                <div class="curriculum-item">
+                    <div class="check-icon">✓</div>
+                    <div class="curriculum-content">
+                        <h4>Sertifikat Kelulusan</h4>
+                        <p>Sertifikat digital resmi yang bisa digunakan untuk portofolio anak</p>
+                    </div>
+                </div>
+
+                <div class="curriculum-item">
+                    <div class="check-icon">✓</div>
+                    <div class="curriculum-content">
+                        <h4>Grup WhatsApp Eksklusif</h4>
+                        <p>Akses unlimited untuk tanya jawab dengan teacher dan networking orang tua</p>
+                    </div>
+                </div>
+
+                <div class="curriculum-item">
+                    <div class="check-icon">✓</div>
+                    <div class="curriculum-content">
+                        <h4>Progress Report Bi-Weekly</h4>
+                        <p>Laporan perkembangan lengkap setiap 2 minggu untuk monitoring</p>
+                    </div>
+                </div>
+
+                <div class="curriculum-item">
+                    <div class="check-icon">✓</div>
+                    <div class="curriculum-content">
+                        <h4>BONUS: E-Book "1000 Vocab for Kids"</h4>
+                        <p>Kumpulan vocabulary penting dengan ilustrasi menarik (Senilai Rp 50.000)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.02) 0%, rgba(139, 92, 246, 0.02) 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Testimoni Orang Tua</h2>
+                <p class="section-subtitle">Dengar langsung dari orang tua yang anaknya sudah merasakan perubahannya</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Anak saya yang tadinya benci bahasa Inggris sekarang malah rajin belajar sendiri! Nilainya naik dari 65 jadi 85 dalam 2 bulan. Metode belajarnya seru banget!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div class="author-info">
+                            <div class="author-name">Ibu Siti</div>
+                            <div class="author-role">Orang Tua Murid Kelas 5</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Live class-nya interaktif, teacher-nya sabar dan bisa bikin anak-anak aktif. Anak saya sekarang lebih PD ngomong bahasa Inggris!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div class="author-info">
+                            <div class="author-name">Bapak Rudi</div>
+                            <div class="author-role">Orang Tua Murid Kelas 4</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Worth it banget! Dengan harga segini dapet banyak materi, live class, plus bisa tanya-tanya di grup. Vocab anak saya nambah banyak!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">D</div>
+                        <div class="author-info">
+                            <div class="author-name">Ibu Dewi</div>
+                            <div class="author-role">Orang Tua Murid Kelas 6</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="section guarantee-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Garansi 100% Uang Kembali</h2>
+            </div>
+
+            <div class="guarantee-card">
+                <div class="guarantee-icon">🛡️</div>
+                <h3>7-Days Money Back Guarantee</h3>
+                <p>Jika dalam 7 hari pertama Anda merasa program ini tidak sesuai dengan ekspektasi, kami akan mengembalikan 100% uang Anda tanpa pertanyaan. Kami percaya dengan kualitas program kami, dan kami ingin Anda merasa aman untuk mencoba!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">Apakah cocok untuk anak yang masih pemula?</div>
+                    <div class="faq-answer">Sangat cocok! Materi kami dirancang bertahap dari level basic hingga advanced, jadi anak yang masih pemula pun bisa mengikuti dengan mudah.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Berapa lama akses ke materi video?</div>
+                    <div class="faq-answer">Akses lifetime! Setelah program 3 bulan selesai, anak tetap bisa mengakses semua video pembelajaran kapan saja.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Bagaimana jika anak tidak bisa ikut live class?</div>
+                    <div class="faq-answer">Tenang! Semua live class akan direkam dan bisa ditonton ulang. Jadi anak tetap tidak ketinggalan materi.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Apakah ada batasan usia?</div>
+                    <div class="faq-answer">Program ini dirancang khusus untuk anak SD kelas 4-6 (usia 9-12 tahun) dengan materi yang sesuai tingkat pemahaman mereka.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Bagaimana cara daftarnya?</div>
+                    <div class="faq-answer">Klik tombol "Daftar Via WhatsApp", hubungi kami, lalu transfer ke rekening yang diberikan. Setelah konfirmasi, akses langsung dikirim ke email!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="final-cta-content">
+                <h2>Waktunya Bertindak Sekarang!</h2>
+                <p class="subtitle">Jangan sampai anak Anda ketinggalan kesempatan untuk menjadi English Champion</p>
+
+                <div class="bonus-box">
+                    <h3 style="color: white; margin-bottom: 12px; font-size: 24px;">Promo Early Bird Berakhir dalam 48 Jam</h3>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 32px;">Dapatkan bonus eksklusif senilai Rp 125.000</p>
+
+                    <div class="bonus-list">
+                        <div class="bonus-item">E-Book "1000 Vocab for Kids" (Rp 50.000)</div>
+                        <div class="bonus-item">Workbook Premium Digital (Rp 75.000)</div>
+                        <div class="bonus-item">Akses Grup WhatsApp Eksklusif (Priceless)</div>
+                    </div>
+                </div>
+
+                <div class="price-card" style="margin: 48px auto;">
+                    <div class="price-display">
+                        <div class="price-old">Rp 200.000</div>
+                        <div class="price-new">Rp 160.000</div>
+                        <div class="price-save">
+                            <span>💰</span>
+                            <span>Hemat Rp 40.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20daftar%20English%20Champs%20Academy%20dengan%20promo%20Early%20Bird!" class="cta-button" style="font-size: 20px; padding: 22px 56px;">
+                    <span>💬</span>
+                    <span>Ya, Saya Mau Daftar Sekarang!</span>
+                </a>
+
+                <div class="trust-indicators" style="justify-content: center; margin-top: 40px;">
+                    <div class="trust-item" style="color: white;">
+                        <span>✓</span>
+                        <span>Akses Langsung Setelah Pembayaran</span>
+                    </div>
+                    <div class="trust-item" style="color: white;">
+                        <span>✓</span>
+                        <span>7-Days Money Back Guarantee</span>
+                    </div>
+                    <div class="trust-item" style="color: white;">
+                        <span>✓</span>
+                        <span>Tinggal 15 Kursi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 English Champs Academy. All Rights Reserved.</p>
+            <p>📧 info@englishchamps.id | 📱 +62 812-3456-7890</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
